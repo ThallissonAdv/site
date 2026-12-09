@@ -180,9 +180,54 @@
   <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap gap-4 items-center text-xs text-slate-500">
     <p>© <span id="ano"></span> Thallisson Mariano Advocacia · OAB/PR 130.710</p>
     <p class="md:ml-auto">Conteúdo informativo, em conformidade com o Provimento 205/2021 do CFOAB.</p>
+    <p class="w-full md:w-auto">Este site registra estatísticas anônimas de acesso, sem cookies e sem dados pessoais.</p>
     <a href="https://prazos.thallissonmariano.adv.br" class="hover:text-slate-300">Área restrita</a>
   </div>
 </footer>
+<script>
+/* ===== ESTATÍSTICAS ANÔNIMAS =====
+   Grava só o tipo de interação, o aparelho (celular/computador) e de onde a pessoa veio.
+   Sem cookies e sem dados pessoais. Para não contar os próprios acessos: abra o site com ?naoContar=1 */
+(function () {
+  const URL_FS = "https://firestore.googleapis.com/v1/projects/prazos-e-controle-de-processos/databases/(default)/documents";
+  const CHAVE = "AIzaSyD-GDlhUgBCJO8t_yp56EBK5G9ywfUah-k";
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("naoContar") === "1") localStorage.setItem("naoContar", "1");
+    if (q.get("naoContar") === "0") localStorage.removeItem("naoContar");
+  } catch (e) {}
+  const ignorar = () => { try { return localStorage.getItem("naoContar") === "1"; } catch (e) { return false; } };
+  const disp = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "celular" : "computador";
+  let origem = "direto";
+  try { if (document.referrer) { const h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (h && h !== location.hostname.replace(/^www\./, "")) origem = h; } } catch (e) {}
+  origem = origem.slice(0, 60);
+  const id = () => { const c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"; let r = ""; const a = crypto.getRandomValues(new Uint8Array(20)); a.forEach((n) => r += c[n % c.length]); return r; };
+  function registrar(tipo, alvo) {
+    if (ignorar()) return;
+    const nome = "projects/prazos-e-controle-de-processos/databases/(default)/documents/visitas/" + id();
+    const corpo = { writes: [{
+      update: { name: nome, fields: {
+        tipo: { stringValue: tipo }, alvo: { stringValue: String(alvo || "").slice(0, 80) },
+        disp: { stringValue: disp }, origem: { stringValue: origem } } },
+      updateTransforms: [{ fieldPath: "em", setToServerValue: "REQUEST_TIME" }],
+      currentDocument: { exists: false } }] };
+    try {
+      fetch(URL_FS + ":commit?key=" + CHAVE, { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).catch(() => {});
+    } catch (e) {}
+  }
+  window.registrarInteracao = registrar;
+  try { if (!sessionStorage.getItem("visitaContada")) { sessionStorage.setItem("visitaContada", "1"); registrar("visita", location.pathname); } }
+  catch (e) { registrar("visita", location.pathname); }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    const h = a.getAttribute("href");
+    if (/wa\.me|whatsapp/i.test(h)) registrar("whatsapp", a.textContent.trim() || "WhatsApp");
+    else if (h.startsWith("tel:")) registrar("telefone", "telefone");
+    else if (h.startsWith("mailto:")) registrar("email", "e-mail");
+  }, true);
+})();
+</script>
 <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
 <script>
 /* ===== CONTEÚDO DO GUIA =====
@@ -304,6 +349,7 @@ const GUIA = {
     const t = document.getElementById("guia-modal-texto"); t.innerHTML = "";
     it.texto.forEach((p) => t.appendChild(el("p", "", p)));
     modal.showModal();
+    if (window.registrarInteracao) window.registrarInteracao("assunto", atual + " · " + it.titulo);
   }
   document.getElementById("guia-fechar").onclick = () => modal.close();
   document.getElementById("guia-contato").onclick = () => modal.close();
