@@ -31,6 +31,7 @@
     </a>
     <nav class="ml-auto hidden md:flex items-center gap-7 text-sm text-slate-300">
       <a href="#areas" class="hover:text-white">Áreas de atuação</a>
+      <a href="#direitos" class="hover:text-white">Seus direitos</a>
       <a href="#sobre" class="hover:text-white">Sobre</a>
       <a href="#atendimento" class="hover:text-white">Atendimento</a>
       <a href="#contato" class="hover:text-white">Contato</a>
@@ -69,22 +70,58 @@
     <p class="text-xs uppercase tracking-[.25em] dourado mb-3">Áreas de atuação</p>
     <h2 class="serif text-3xl text-white mb-10">Como podemos ajudar</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <article class="rounded-2xl border border-white/10 bg-[#14353a]/45 p-6">
+      <a href="#direitos" data-area="Previdenciário" class="block rounded-2xl border border-white/10 bg-[#14353a]/45 p-6 hover:border-[#cca300]/60 transition">
         <p class="text-2xl mb-3">🛡️</p><h3 class="text-white font-semibold mb-2">Previdenciário</h3>
         <p class="text-sm text-slate-400">Aposentadorias, BPC/LOAS, auxílio por incapacidade, pensão por morte e revisões junto ao INSS, na via administrativa e judicial.</p>
-      </article>
-      <article class="rounded-2xl border border-white/10 bg-[#14353a]/45 p-6">
+      <span class="block mt-3 text-xs dourado">Ver assuntos →</span></a>
+      <a href="#direitos" data-area="Trabalhista" class="block rounded-2xl border border-white/10 bg-[#14353a]/45 p-6 hover:border-[#cca300]/60 transition">
         <p class="text-2xl mb-3">💼</p><h3 class="text-white font-semibold mb-2">Trabalhista</h3>
         <p class="text-sm text-slate-400">Verbas rescisórias, horas extras, reconhecimento de vínculo, acidentes de trabalho e acompanhamento de reclamações trabalhistas.</p>
-      </article>
-      <article class="rounded-2xl border border-white/10 bg-[#14353a]/45 p-6">
+      <span class="block mt-3 text-xs dourado">Ver assuntos →</span></a>
+      <a href="#direitos" data-area="Cível" class="block rounded-2xl border border-white/10 bg-[#14353a]/45 p-6 hover:border-[#cca300]/60 transition">
         <p class="text-2xl mb-3">⚖️</p><h3 class="text-white font-semibold mb-2">Cível</h3>
         <p class="text-sm text-slate-400">Contratos, indenizações, cobranças, direito do consumidor e ações contra o poder público.</p>
-      </article>
-      <article class="rounded-2xl border border-white/10 bg-[#14353a]/45 p-6">
+      <span class="block mt-3 text-xs dourado">Ver assuntos →</span></a>
+      <a href="#direitos" data-area="Família" class="block rounded-2xl border border-white/10 bg-[#14353a]/45 p-6 hover:border-[#cca300]/60 transition">
         <p class="text-2xl mb-3">🏠</p><h3 class="text-white font-semibold mb-2">Família</h3>
         <p class="text-sm text-slate-400">Divórcio, guarda, alimentos, curatela e inventário, com atenção à solução consensual sempre que possível.</p>
-      </article>
+      <span class="block mt-3 text-xs dourado">Ver assuntos →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Guia de direitos -->
+<section id="direitos" class="border-t border-white/5 bg-[#11292d]">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+    <p class="text-xs uppercase tracking-[.25em] dourado mb-3">Conheça seus direitos</p>
+    <h2 class="serif text-3xl text-white mb-3">Entenda cada tipo de ação e benefício</h2>
+    <p class="text-slate-400 mb-8 max-w-2xl">Escolha a área e toque no assunto para ler uma explicação em linguagem simples.</p>
+    <div id="guia-abas" class="flex flex-wrap gap-2 mb-8" role="tablist"></div>
+    <div id="guia-itens" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <p class="text-xs text-slate-500 mt-8">Conteúdo informativo e geral. Cada situação depende dos documentos e da análise do caso concreto.</p>
+  </div>
+</section>
+
+<dialog id="guia-modal" class="m-auto w-[min(680px,92vw)] max-h-[85vh] rounded-2xl border border-[#cca300]/40 bg-[#0f1f2a] text-slate-200 p-0 backdrop:bg-black/70">
+  <div class="p-6 md:p-8">
+    <div class="flex items-start gap-4 mb-4">
+      <div class="flex-1"><p id="guia-modal-area" class="text-xs uppercase tracking-[.25em] dourado mb-2"></p><h3 id="guia-modal-titulo" class="serif text-2xl text-white"></h3></div>
+      <button id="guia-fechar" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="guia-modal-texto" class="space-y-3 text-slate-300 leading-relaxed"></div>
+    <a href="#contato" id="guia-contato" class="inline-block mt-6 bg-dourado text-slate-900 font-semibold rounded-full px-5 py-2.5 hover:brightness-110">Falar sobre o meu caso</a>
+  </div>
+</dialog>
+
+<!-- Atendimento -->
+<section id="atendimento" class="border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-5 py-20">
+    <p class="text-xs uppercase tracking-[.25em] dourado mb-3">Atendimento</p>
+    <h2 class="serif text-3xl text-white mb-10">Presencial ou online</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">1. Primeiro contato</p><p class="text-sm text-slate-400">Você conta o caso pelo WhatsApp ou telefone e agendamos uma conversa.</p></div>
+      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">2. Análise</p><p class="text-sm text-slate-400">Avaliamos documentos e explicamos os caminhos possíveis, com riscos e prazos.</p></div>
+      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">3. Acompanhamento</p><p class="text-sm text-slate-400">Com o processo em andamento, você recebe notícias de cada movimentação importante.</p></div>
     </div>
   </div>
 </section>
@@ -105,21 +142,8 @@
   </div>
 </section>
 
-<!-- Atendimento -->
-<section id="atendimento" class="border-t border-white/5">
-  <div class="max-w-6xl mx-auto px-5 py-20">
-    <p class="text-xs uppercase tracking-[.25em] dourado mb-3">Atendimento</p>
-    <h2 class="serif text-3xl text-white mb-10">Presencial ou online</h2>
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">1. Primeiro contato</p><p class="text-sm text-slate-400">Você conta o caso pelo WhatsApp ou telefone e agendamos uma conversa.</p></div>
-      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">2. Análise</p><p class="text-sm text-slate-400">Avaliamos documentos e explicamos os caminhos possíveis, com riscos e prazos.</p></div>
-      <div class="rounded-2xl border border-white/10 p-6"><p class="dourado font-semibold mb-1">3. Acompanhamento</p><p class="text-sm text-slate-400">Com o processo em andamento, você recebe notícias de cada movimentação importante.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- Contato -->
-<section id="contato" class="border-t border-white/5 bg-[#11292d]">
+<section id="contato" class="border-t border-white/5">
   <div class="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-10">
     <div>
       <p class="text-xs uppercase tracking-[.25em] dourado mb-3">Contato</p>
@@ -147,5 +171,134 @@
   </div>
 </footer>
 <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+<script>
+/* ===== CONTEÚDO DO GUIA =====
+   Para incluir um assunto: copie um bloco { titulo, texto } dentro da área.
+   Cada item de "texto" vira um parágrafo. */
+const GUIA = {
+  "Previdenciário": [
+    { titulo: "Aposentadorias", texto: [
+      "A aposentadoria é o benefício pago pelo INSS a quem cumpre os requisitos de idade e de tempo de contribuição ou de atividade. Desde a Reforma da Previdência de 2019, as regras mudaram, e quem já contribuía antes dela pode ter direito a regras de transição.",
+      "Também existem modalidades específicas, como a aposentadoria rural por idade (60 anos para homens e 55 para mulheres, com 15 anos de atividade rural comprovada), a aposentadoria especial para quem trabalhou exposto a agentes nocivos e a aposentadoria da pessoa com deficiência.",
+      "Antes do pedido, vale analisar o histórico de contribuições (CNIS), os períodos rurais ou especiais e qual regra garante o melhor valor."
+    ]},
+    { titulo: "Auxílio-acidente", texto: [
+      "O auxílio-acidente é uma indenização mensal paga ao segurado que, depois de um acidente de qualquer natureza, ficou com sequela permanente que reduz a sua capacidade para o trabalho que exercia.",
+      "Ele não impede que a pessoa continue trabalhando e costuma ser pago depois do fim do auxílio por incapacidade temporária. O benefício segue até a aposentadoria.",
+      "Laudos médicos, exames e a descrição da atividade exercida são essenciais para demonstrar a redução da capacidade."
+    ]},
+    { titulo: "Auxílios temporários", texto: [
+      "O auxílio por incapacidade temporária (antigo auxílio-doença) é pago a quem fica impedido de trabalhar por mais de 15 dias por doença ou acidente, desde que tenha qualidade de segurado e, em regra, a carência exigida.",
+      "A concessão depende de perícia médica do INSS. Se o benefício for negado ou cessado mesmo com a incapacidade continuando, é possível recorrer ou buscar o direito na Justiça.",
+      "Atestados, laudos, receitas e exames atualizados fazem toda a diferença na perícia."
+    ]},
+    { titulo: "BPC/LOAS", texto: [
+      "O Benefício de Prestação Continuada (BPC/LOAS) garante um salário mínimo por mês ao idoso com 65 anos ou mais e à pessoa com deficiência de qualquer idade, quando a família está em situação de baixa renda.",
+      "Não é preciso ter contribuído para o INSS. O critério de renda leva em conta a renda por pessoa da família, e a Justiça admite comprovar a necessidade por outros meios, como gastos com saúde.",
+      "É necessário estar inscrito e com os dados atualizados no CadÚnico."
+    ]},
+    { titulo: "Salário-maternidade", texto: [
+      "O salário-maternidade é pago por 120 dias em caso de parto, adoção ou guarda judicial para fins de adoção. Também é devido em caso de aborto não criminoso, por duas semanas.",
+      "Têm direito as seguradas empregadas, contribuintes individuais, desempregadas que mantêm a qualidade de segurada e as seguradas especiais rurais, que precisam comprovar a atividade no campo.",
+      "Em muitos casos o pedido é negado por falta de documentos da atividade rural, o que pode ser revisto."
+    ]}
+  ],
+  "Trabalhista": [
+    { titulo: "Verbas rescisórias", texto: [
+      "Ao fim do contrato de trabalho, o empregado tem direito a receber valores como saldo de salário, férias vencidas e proporcionais com 1/3, 13º proporcional e, na dispensa sem justa causa, aviso-prévio e multa de 40% do FGTS.",
+      "O pagamento deve ser feito no prazo legal. O atraso ou o pagamento incompleto pode gerar multa e ser cobrado na Justiça do Trabalho."
+    ]},
+    { titulo: "Horas extras", texto: [
+      "O trabalho além da jornada contratada deve ser pago com adicional de, no mínimo, 50%. Domingos e feriados trabalhados sem folga compensatória têm adicional maior.",
+      "Controles de ponto, mensagens, testemunhas e escalas ajudam a comprovar a jornada real."
+    ]},
+    { titulo: "Reconhecimento de vínculo", texto: [
+      "Quem trabalha com pessoalidade, habitualidade, subordinação e recebendo salário, mas sem carteira assinada, pode pedir o reconhecimento do vínculo de emprego.",
+      "Com o reconhecimento, são devidos os direitos do período, como FGTS, férias, 13º e o registro do tempo para a aposentadoria."
+    ]},
+    { titulo: "Acidente de trabalho", texto: [
+      "O acidente no trabalho ou a doença causada pela atividade garantem estabilidade de 12 meses após a alta do benefício acidentário e podem gerar indenização quando houver culpa do empregador.",
+      "A comunicação do acidente (CAT), os laudos e os relatos dos colegas são provas importantes."
+    ]}
+  ],
+  "Cível": [
+    { titulo: "Direito do consumidor", texto: [
+      "Cobranças indevidas, produtos com defeito, serviços mal prestados, negativação indevida e descontos não autorizados em benefício ou conta são situações protegidas pelo Código de Defesa do Consumidor.",
+      "Dependendo do caso, é possível pedir a devolução em dobro do valor cobrado indevidamente e indenização por danos morais."
+    ]},
+    { titulo: "Indenizações", texto: [
+      "Quem sofre prejuízo material ou moral por conduta de outra pessoa ou empresa pode pedir reparação, como em acidentes de trânsito, falhas de serviço ou ofensas à honra.",
+      "Guardar comprovantes, fotos, boletins de ocorrência e conversas ajuda a demonstrar o dano."
+    ]},
+    { titulo: "Cobranças", texto: [
+      "Dívidas documentadas em contratos, cheques, notas promissórias ou outros papéis podem ser cobradas judicialmente, inclusive por procedimentos mais rápidos, como a ação monitória e a execução.",
+      "Também é possível se defender de cobranças abusivas ou de dívidas já prescritas."
+    ]},
+    { titulo: "Ações contra o poder público", texto: [
+      "Cidadãos e servidores podem buscar na Justiça direitos não reconhecidos pelo município, estado ou União, como verbas salariais, fornecimento de medicamentos e indenizações.",
+      "Essas ações têm regras e prazos próprios, por isso a análise inicial dos documentos é importante."
+    ]}
+  ],
+  "Família": [
+    { titulo: "Inventário", texto: [
+      "O inventário é o procedimento que formaliza a divisão dos bens deixados por quem faleceu. Pode ser feito em cartório, quando os herdeiros estão de acordo, ou na Justiça.",
+      "Existe prazo para abertura e, depois dele, pode haver multa sobre o imposto de transmissão (ITCMD)."
+    ]},
+    { titulo: "Divórcio", texto: [
+      "O divórcio pode ser consensual ou litigioso. Quando o casal está de acordo e não há filhos menores ou incapazes, pode ser feito em cartório, de forma mais rápida.",
+      "No processo também se definem a partilha dos bens, a guarda, a convivência e a pensão dos filhos."
+    ]},
+    { titulo: "Alimentos", texto: [
+      "A pensão alimentícia é fixada considerando a necessidade de quem recebe e a possibilidade de quem paga. Pode ser pedida pelos filhos e, em certos casos, por ex-cônjuges ou pais.",
+      "O valor pode ser revisto quando a situação financeira muda, e o atraso pode ser cobrado judicialmente."
+    ]},
+    { titulo: "Guarda", texto: [
+      "A guarda compartilhada é a regra no Brasil: as decisões sobre a vida do filho são tomadas pelos dois pais, mesmo que a criança more com um deles.",
+      "Também se define a convivência (visitas), sempre buscando o melhor interesse da criança."
+    ]}
+  ]
+};
+
+(function () {
+  const abas = document.getElementById("guia-abas");
+  const itens = document.getElementById("guia-itens");
+  const modal = document.getElementById("guia-modal");
+  let atual = Object.keys(GUIA)[0];
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt) e.textContent = txt; return e; };
+
+  function desenhar() {
+    abas.innerHTML = "";
+    Object.keys(GUIA).forEach((area) => {
+      const b = el("button", "px-5 py-2.5 rounded-full text-sm font-semibold border transition " +
+        (area === atual ? "bg-dourado text-slate-900 border-transparent" : "border-white/15 text-slate-300 hover:border-[#cca300]/60 hover:text-white"), area);
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", area === atual);
+      b.onclick = () => { atual = area; desenhar(); };
+      abas.appendChild(b);
+    });
+    itens.innerHTML = "";
+    GUIA[atual].forEach((it) => {
+      const b = el("button", "text-left rounded-2xl border border-white/10 bg-[#0b1120]/60 p-5 hover:border-[#cca300]/60 transition");
+      b.appendChild(el("span", "block text-white font-semibold", it.titulo));
+      b.appendChild(el("span", "block mt-1 text-sm text-slate-400", it.texto[0].slice(0, 90).replace(/\s\S*$/, "") + "…"));
+      b.appendChild(el("span", "block mt-3 text-xs dourado", "Ler mais →"));
+      b.onclick = () => abrir(it);
+      itens.appendChild(b);
+    });
+  }
+  function abrir(it) {
+    document.getElementById("guia-modal-area").textContent = atual;
+    document.getElementById("guia-modal-titulo").textContent = it.titulo;
+    const t = document.getElementById("guia-modal-texto"); t.innerHTML = "";
+    it.texto.forEach((p) => t.appendChild(el("p", "", p)));
+    modal.showModal();
+  }
+  document.getElementById("guia-fechar").onclick = () => modal.close();
+  document.getElementById("guia-contato").onclick = () => modal.close();
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  document.querySelectorAll("[data-area]").forEach((a) => a.addEventListener("click", () => { atual = a.dataset.area; desenhar(); }));
+  desenhar();
+})();
+
+</script>
 </body>
 </html>
